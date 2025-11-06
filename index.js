@@ -20,7 +20,9 @@ app.post("/send-email", async (req, res) => {
   const { name, email, subject, message } = req.body;
 
   if (!name || !email || !subject || !message) {
-    return res.status(400).json({ success: false, message: "All fields are required." });
+    return res
+      .status(400)
+      .json({ success: false, message: "All fields are required." });
   }
 
   try {
@@ -38,7 +40,9 @@ app.post("/send-email", async (req, res) => {
     });
 
     console.log("✅ Email sent:", data);
-    res.status(200).json({ success: true, message: "✅ Email sent successfully!" });
+    res
+      .status(200)
+      .json({ success: true, message: "✅ Email sent successfully!" });
   } catch (error) {
     console.error("❌ Error sending email:", error);
     res.status(500).json({
@@ -49,6 +53,11 @@ app.post("/send-email", async (req, res) => {
   }
 });
 
+// ✅ 404 Handler for unmatched routes
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: "Route not found" });
+});
+
 // ✅ Start server
-const PORT = process.env.PORT || 9880
+const PORT = process.env.PORT || 9880;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
